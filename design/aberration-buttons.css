@@ -1,0 +1,68 @@
+/* unbase — chromatic aberration button system
+   See ./chromatic-aberration.md for the design decision and rationale.
+
+   --ca  drives the EDGE split (box-shadow): held on hover + driven on click
+   --tca drives the TEXT split (text-shadow): 0 at rest & hover, click only
+   Both animate as a single length because they're registered with @property. */
+
+@property --ca  { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --tca { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+:root {
+  --ca: 0px;
+  --tca: 0px;
+  --ca-peak: 3px;        /* split amplitude — keep 2–3px; >4px reads as a fault */
+  --ca-r: #e0415a;       /* red / magenta channel */
+  --ca-c: #2ec5d6;       /* cyan channel          */
+  --accent: #c58a3d;     /* PROVISIONAL brass — replace with unbase's brand color */
+}
+
+.btn {
+  position: relative;
+  font: 600 14px/1 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  padding: 13px 26px;
+  border-radius: 9px;
+  border: 1px solid #273140;
+  background: #141a23;
+  color: #dde3ea;
+  cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+
+  /* edges split via box-shadow (--ca): red left, cyan right — invisible at 0
+     label splits via text-shadow (--tca): 0 at rest & hover, only on click */
+  box-shadow:  calc(var(--ca)  * -1) 0 0 0 var(--ca-r),  var(--ca)  0 0 0 var(--ca-c);
+  text-shadow: calc(var(--tca) * -1) 0     var(--ca-r),  var(--tca) 0     var(--ca-c);
+  transition: --ca .16s ease, filter .14s ease, border-color .14s ease, background .14s ease;
+}
+
+/* HOVER: edges hold a steady split; --tca stays 0 so the label stays sharp */
+.btn:hover { filter: brightness(1.10); --ca: calc(var(--ca-peak) * .42); }
+
+/* FOCUS: keep the edge split and add an accent ring */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: calc(var(--ca) * -1) 0 0 0 var(--ca-r),
+              var(--ca)            0 0 0 var(--ca-c),
+              0 0 0 3px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+/* CLICK: split edges + label wide, then lock back to sharp. JS adds .fire. */
+.btn.fire { animation: ca-click var(--dur, .40s) cubic-bezier(.2, .75, .25, 1); }
+
+@keyframes ca-click {
+  0%   { --ca: 0px;                        --tca: 0px; }
+  22%  { --ca: var(--pk, var(--ca-peak));  --tca: var(--pk, var(--ca-peak)); }         /* split wide */
+  55%  { --ca: calc(var(--pk, var(--ca-peak)) * .35); --tca: calc(var(--pk, var(--ca-peak)) * .35); }
+  100% { --ca: 0px;                        --tca: 0px; }                                /* lock to sharp */
+}
+
+/* Variants */
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1205; }
+.btn.danger  { background: transparent; border-color: color-mix(in srgb, #e0415a 45%, #273140); color: #f0a6b1; }
+
+/* Respect reduced motion — no click animation, no transition */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn.fire { animation: none; }
+  .btn:hover { --ca: 0px; }
+}
