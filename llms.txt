@@ -187,7 +187,7 @@ All errors are JSON:
 | 409 | `conflict` | Auth signup where the email already exists |
 | 413 | `payload_too_large` | Response would exceed the 2 MB response cap — narrow the query |
 | 429 | `rate_limited` | More than 3 project creations from one IP in an hour |
-| 503 | `service_unavailable` | Shared free-tier capacity temporarily saturated (circuit breaker). Writes only; reads unaffected. Retry shortly. |
+| 503 | `service_unavailable` | Free-tier daily limit reached (per-account cap below, or shared free-tier capacity saturated). Writes only; reads unaffected. Writes resume at 00:00 UTC; `Retry-After` header gives seconds until then. |
 
 ## Plans & limits
 
@@ -199,6 +199,8 @@ All errors are JSON:
 | Row writes / month | 10,000 | 50,000 | 1,000,000 | 5,000,000 |
 | Retention | 7 days unless claimed | Forever | Forever | Forever |
 | Export | Yes | Yes | Yes | Yes |
+
+**Free daily fair-use cap:** free and anonymous accounts are capped at 100,000 row reads and 5,000 row writes per account per UTC day, summed across all the account's projects. Past the cap, writes pause until 00:00 UTC (`503`, reads still work) and the account owner is emailed once that day with the upgrade path. Paid plans have no daily cap. This is separate from the monthly quotas above — it stops one free account spending a month's writes in an afternoon.
 
 New projects start on **anonymous**. The claim flow (`POST /v1/claim` → `POST /v1/claim/verify`) moves a project to **free**. Paid plans (`founder`/`pro`) are applied automatically from Stripe via `POST /v1/stripe/webhook`, not assigned through the bearer-token API.
 

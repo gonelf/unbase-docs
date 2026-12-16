@@ -71,7 +71,7 @@ console.log(rows); // [{ id: 1, title: "write docs" }]
 
 ## 4. Don't lose it
 
-Projects created without an account are **anonymous** and expire in **7 days**. Claim yours with an email to keep it forever, on the free plan, at no cost. Claiming is a two-step magic-link flow that proves you control the email address.
+Projects created without an account are **anonymous** and expire in **7 days**. Claim yours with an email to keep it forever, on the free plan, at no cost. Free includes 1M reads and 50k writes a month, with a daily fair-use cap of 100k reads and 5k writes per account (UTC day): hit it and writes pause until midnight UTC, reads keep working, and we email you so you can upgrade. Paid plans have no daily cap. Claiming is a two-step magic-link flow that proves you control the email address.
 
 **Step 1 — request the claim link:**
 
