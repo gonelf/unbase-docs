@@ -186,19 +186,22 @@ All errors are JSON:
 | 404 | `not_found` | Unknown route or project |
 | 409 | `conflict` | Auth signup where the email already exists |
 | 413 | `payload_too_large` | Response would exceed the 2 MB response cap — narrow the query |
-| 429 | `rate_limited` | More than 3 project creations from one IP in an hour |
+| 429 | `rate_limited` | More than 3 project creations from one IP in an hour, or the plan's monthly API request cap reached (see Plans & limits) |
 | 503 | `service_unavailable` | Free-tier daily limit reached (per-account cap below, or shared free-tier capacity saturated). Writes only; reads unaffected. Writes resume at 00:00 UTC; `Retry-After` header gives seconds until then. |
 
 ## Plans & limits
 
-| | Anonymous | Free (email) | Founder (€5/mo) | Pro (€15/mo) |
+| | Anonymous | Free (email) | Founder ($5/mo) | Pro ($15/mo) |
 |---|---|---|---|---|
 | Projects | 1 | Unlimited | Unlimited | Unlimited |
 | Total storage | 25 MB | 100 MB | 2 GB | 10 GB |
 | Row reads / month | 100,000 | 1,000,000 | 25,000,000 | 100,000,000 |
 | Row writes / month | 10,000 | 50,000 | 1,000,000 | 5,000,000 |
+| API requests / month | 200,000 | 1,500,000 | 2,000,000 | 10,000,000 |
 | Retention | 7 days unless claimed | Forever | Forever | Forever |
 | Export | Yes | Yes | Yes | Yes |
+
+**Storage totals are per account, not per project:** the Total storage figure is enforced across all of an account's projects combined. When the combined total is reached, writes block until space is freed; reads keep working.
 
 **Free daily fair-use cap:** free and anonymous accounts are capped at 100,000 row reads and 5,000 row writes per account per UTC day, summed across all the account's projects. Past the cap, writes pause until 00:00 UTC (`503`, reads still work) and the account owner is emailed once that day with the upgrade path. Paid plans have no daily cap. This is separate from the monthly quotas above — it stops one free account spending a month's writes in an afternoon.
 
