@@ -171,6 +171,14 @@ The `accessToken` is an **HS256 JWT signed with the project's own JWT secret** (
 - `GET {AUTH}/users` — **admin**, `Authorization: Bearer <secretKey>` → `{ users: [...] }` (secret key only; anon key rejected).
 - `GET {AUTH}/settings` — **admin**, `Authorization: Bearer <secretKey>` → `{ jwtSecret, userCount, anonKey, authUrl }` (secret key only).
 
+## Leaderboards & game services
+
+The leaderboard and game endpoints (`/v1/projects/:id/leaderboards/*`, `/v1/projects/:id/players/*` and siblings) take an optional origin allowlist in the project config (`allowedOrigins`). Read this before relying on it:
+
+- **An empty allowlist — the default — allows every origin.** New projects start open so a game works wherever it is embedded (e.g. itch.io) with zero setup.
+- The `Origin` header is only sent by browsers and can be spoofed by any non-browser client, so the allowlist is an anti-casual-abuse measure, **not** an authentication boundary. What actually protects leaderboard writes is the anon key plus per-player tokens and the built-in cheat checks.
+- Set `allowedOrigins` to your game's real origin(s) if you want to cut down casual abuse from other websites embedding your keys.
+
 ## Errors
 
 All errors are JSON:
