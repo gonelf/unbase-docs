@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "unbase": {
+      "command": "npx",
+      "args": ["-y", "@unbase-mcp/server"],
+      "env": {
+        "UNBASE_PROJECT_URL": "${user_config.project_url}",
+        "UNBASE_SECRET_KEY": "${user_config.secret_key}",
+        "UNBASE_DB_URL": "${user_config.project_url}",
+        "UNBASE_DB_KEY": "${user_config.secret_key}"
+      }
+    }
+  }
+}

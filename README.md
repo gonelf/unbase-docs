@@ -19,3 +19,14 @@ Feeding an agent? Start with `llms.txt` — a single dense API reference:
 ```bash
 curl https://raw.githubusercontent.com/gonelf/unbase-docs/main/llms.txt
 ```
+
+## Claude Code plugin
+
+Query your Unbase project from Claude, and build apps and games on it:
+
+```
+/plugin marketplace add gonelf/unbase-docs#main
+/plugin install unbase@unbase
+```
+
+See [`plugins/unbase`](plugins/unbase).

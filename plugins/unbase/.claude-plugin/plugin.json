@@ -1,0 +1,24 @@
+{
+  "name": "unbase",
+  "version": "0.1.0",
+  "description": "Query your Unbase project from Claude, and build apps and games on its database, auth, storage and leaderboards.",
+  "author": { "name": "Unbase", "url": "https://unbase.dev" },
+  "homepage": "https://unbase.dev/docs",
+  "license": "MIT",
+  "keywords": ["unbase", "sqlite", "database", "auth", "storage", "leaderboards", "games", "mcp"],
+  "userConfig": {
+    "project_url": {
+      "type": "string",
+      "title": "Project URL",
+      "description": "UNBASE_PROJECT_URL, e.g. https://api.unbase.dev/v1/projects/unbase_xxxxxxxxxxxx. Create a project at https://unbase.dev (no signup). Leave blank to connect later.",
+      "default": ""
+    },
+    "secret_key": {
+      "type": "string",
+      "title": "Secret key",
+      "description": "UNBASE_SECRET_KEY, e.g. unbase_xxxxxxxxxxxx.<signature>. Full read/write access to the project. Leave blank to connect later.",
+      "sensitive": true,
+      "default": ""
+    }
+  }
+}
