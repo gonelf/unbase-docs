@@ -1,0 +1,13 @@
+{
+  "name": "unbase",
+  "description": "The official Unbase plugin: a hosted SQLite database, user auth, file storage and game services over HTTP.",
+  "owner": { "name": "Unbase", "url": "https://unbase.dev" },
+  "plugins": [
+    {
+      "name": "unbase",
+      "source": "./plugins/unbase",
+      "description": "Query your Unbase project from Claude, and build apps and games on its database, auth, storage and leaderboards.",
+      "category": "database"
+    }
+  ]
+}
